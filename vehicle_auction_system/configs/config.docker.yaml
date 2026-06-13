@@ -1,0 +1,62 @@
+app:
+  env: production
+  port: 8080
+  name: "Vehicle Auction System"
+
+database:
+  host: postgres
+  port: 5432
+  user: auction_user
+  password: auction_secret_password
+  name: vehicle_auction
+  sslmode: disable
+  max_connections: 25
+  max_idle_connections: 5
+
+redis:
+  host: redis
+  port: 6379
+  password: ""
+  db: 0
+
+jwt:
+  access_secret: "your-super-secret-access-key-change-in-production"
+  refresh_secret: "your-super-secret-refresh-key-change-in-production"
+  access_expiry: "15m"
+  refresh_expiry: "168h"
+
+auction:
+  extension_minutes: 2
+  extension_threshold_minutes: 2
+  bid_deposit_amount: 100000
+  payment_deadline_hours: 24
+  max_winner_fallbacks: 1
+
+scheduler:
+  auction_start_interval: "60s"
+  auction_finish_interval: "30s"
+  payment_check_interval: "300s"
+  notification_interval: "60s"
+
+rate_limit:
+  login_limit: 5
+  login_window: "60s"
+  bid_limit: 20
+  bid_window: "60s"
+  register_limit: 3
+  register_window: "60s"
+
+cache:
+  auction_list_ttl: "30s"
+  auction_detail_ttl: "10s"
+  top_auctions_ttl: "5m"
+  regions_ttl: "24h"
+
+upload:
+  max_file_size: 10485760
+  allowed_extensions:
+    - .jpg
+    - .jpeg
+    - .png
+    - .webp
+  upload_dir: "./uploads"

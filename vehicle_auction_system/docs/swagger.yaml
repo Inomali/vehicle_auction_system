@@ -1,0 +1,2443 @@
+basePath: /api/v1
+definitions:
+  admin.AuditLog:
+    properties:
+      action:
+        type: string
+      created_at:
+        type: string
+      entity_id:
+        type: string
+      entity_type:
+        type: string
+      id:
+        type: string
+      new_data:
+        type: string
+      old_data:
+        type: string
+      user_id:
+        type: string
+    type: object
+  admin.DashboardStats:
+    properties:
+      active_auctions:
+        type: integer
+      sold_plates:
+        type: integer
+      today_new_bids:
+        type: integer
+      today_new_users:
+        type: integer
+      total_auctions:
+        type: integer
+      total_bids:
+        type: integer
+      total_revenue:
+        type: number
+      total_users:
+        type: integer
+    type: object
+  auction.AuctionResponse:
+    properties:
+      bid_count:
+        type: integer
+      created_at:
+        type: string
+      current_price:
+        type: number
+      end_time:
+        type: string
+      id:
+        type: string
+      minimum_step:
+        type: number
+      plate_id:
+        type: string
+      remaining_seconds:
+        type: integer
+      start_time:
+        type: string
+      starting_price:
+        type: number
+      status:
+        type: string
+      winner_id:
+        type: string
+    type: object
+  auction.CreateAuctionRequest:
+    properties:
+      end_time:
+        type: string
+      minimum_step:
+        type: number
+      plate_id:
+        type: string
+      start_time:
+        type: string
+      starting_price:
+        type: number
+    required:
+    - end_time
+    - minimum_step
+    - plate_id
+    - start_time
+    - starting_price
+    type: object
+  auction.UpdateAuctionRequest:
+    properties:
+      end_time:
+        type: string
+      minimum_step:
+        type: number
+      start_time:
+        type: string
+      starting_price:
+        type: number
+      status:
+        type: string
+    type: object
+  auth.AuthResponse:
+    properties:
+      access_token:
+        type: string
+      expires_at:
+        type: integer
+      refresh_token:
+        type: string
+      user:
+        $ref: '#/definitions/auth.UserResponse'
+    type: object
+  auth.ChangePasswordRequest:
+    properties:
+      new_password:
+        maxLength: 128
+        minLength: 8
+        type: string
+      old_password:
+        type: string
+    required:
+    - new_password
+    - old_password
+    type: object
+  auth.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  auth.RefreshTokenRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  auth.RegisterRequest:
+    properties:
+      email:
+        type: string
+      full_name:
+        maxLength: 255
+        minLength: 2
+        type: string
+      password:
+        maxLength: 128
+        minLength: 8
+        type: string
+      phone:
+        type: string
+    required:
+    - email
+    - full_name
+    - password
+    - phone
+    type: object
+  auth.UserResponse:
+    properties:
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      full_name:
+        type: string
+      id:
+        type: string
+      phone:
+        type: string
+      phone_verified:
+        type: boolean
+      role:
+        type: string
+      status:
+        type: string
+    type: object
+  bid.BidResponse:
+    properties:
+      amount:
+        type: number
+      auction_id:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      user_id:
+        type: string
+    type: object
+  bid.PayDepositRequest:
+    properties:
+      auction_id:
+        type: string
+    required:
+    - auction_id
+    type: object
+  bid.PlaceBidRequest:
+    properties:
+      amount:
+        type: number
+      auction_id:
+        type: string
+    required:
+    - amount
+    - auction_id
+    type: object
+  notification.NotificationResponse:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      is_read:
+        type: boolean
+      message:
+        type: string
+      title:
+        type: string
+      type:
+        type: string
+    type: object
+  payment.ClickCallbackRequest:
+    properties:
+      action:
+        type: integer
+      amount:
+        type: number
+      click_trans_id:
+        type: integer
+      merchant_trans_id:
+        type: string
+      service_id:
+        type: integer
+      sign_string:
+        type: string
+      sign_time:
+        type: string
+    type: object
+  payment.CreatePaymentRequest:
+    properties:
+      auction_id:
+        type: string
+      provider:
+        enum:
+        - PAYME
+        - CLICK
+        - UZUM
+        type: string
+    required:
+    - auction_id
+    - provider
+    type: object
+  payment.PaymeCallbackRequest:
+    properties:
+      id:
+        type: integer
+      method:
+        type: string
+      params: {}
+    type: object
+  payment.PaymentResponse:
+    properties:
+      amount:
+        type: number
+      auction_id:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      paid_at:
+        type: string
+      provider:
+        type: string
+      provider_payment_id:
+        type: string
+      status:
+        type: string
+      user_id:
+        type: string
+    type: object
+  plate.CreatePlateRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      plate_number:
+        maxLength: 20
+        minLength: 2
+        type: string
+      region_id:
+        type: integer
+    required:
+    - plate_number
+    - region_id
+    type: object
+  plate.ImageResponse:
+    properties:
+      id:
+        type: string
+      image_url:
+        type: string
+    type: object
+  plate.PlateResponse:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          $ref: '#/definitions/plate.ImageResponse'
+        type: array
+      plate_number:
+        type: string
+      region:
+        $ref: '#/definitions/plate.RegionResponse'
+      region_id:
+        type: integer
+      status:
+        type: string
+    type: object
+  plate.RegionResponse:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  plate.UpdatePlateRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      plate_number:
+        maxLength: 20
+        type: string
+      region_id:
+        type: integer
+      status:
+        type: string
+    type: object
+  response.ErrorBody:
+    properties:
+      code:
+        type: integer
+      detail:
+        type: string
+      message:
+        type: string
+    type: object
+  response.Meta:
+    properties:
+      page:
+        type: integer
+      per_page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  response.Response:
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/response.ErrorBody'
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/response.Meta'
+      success:
+        type: boolean
+    type: object
+  user.AddFavoriteRequest:
+    properties:
+      auction_id:
+        type: string
+    required:
+    - auction_id
+    type: object
+  user.DocumentResponse:
+    properties:
+      back_image:
+        type: string
+      front_image:
+        type: string
+      id:
+        type: string
+      passport_number:
+        type: string
+      passport_series:
+        type: string
+      pinfl:
+        type: string
+      status:
+        type: string
+    type: object
+  user.SubmitDocumentRequest:
+    properties:
+      back_image:
+        type: string
+      front_image:
+        type: string
+      passport_number:
+        maxLength: 20
+        minLength: 5
+        type: string
+      passport_series:
+        maxLength: 20
+        minLength: 2
+        type: string
+      pinfl:
+        type: string
+    required:
+    - back_image
+    - front_image
+    - passport_number
+    - passport_series
+    - pinfl
+    type: object
+  user.UpdateProfileRequest:
+    properties:
+      full_name:
+        maxLength: 255
+        minLength: 2
+        type: string
+      phone:
+        type: string
+    type: object
+  user.UserProfileResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      full_name:
+        type: string
+      id:
+        type: string
+      phone:
+        type: string
+      phone_verified:
+        type: boolean
+      role:
+        type: string
+      status:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: REST API for vehicle license plate auction system in Uzbekistan
+  title: Vehicle Auction System API
+  version: "1.0"
+paths:
+  /admin/auctions:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of auctions with optional status filter
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      - description: Filter by auction status
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Auctions list
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get auctions list
+      tags:
+      - admin
+  /admin/audit-logs:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of system audit logs
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Audit logs
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/admin.AuditLog'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get audit logs
+      tags:
+      - admin
+  /admin/dashboard:
+    get:
+      consumes:
+      - application/json
+      description: Get dashboard statistics for the admin panel
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Dashboard statistics
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/admin.DashboardStats'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get admin dashboard
+      tags:
+      - admin
+  /admin/documents/{id}/approve:
+    post:
+      consumes:
+      - application/json
+      description: Approve a user's uploaded document
+      parameters:
+      - description: Document ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Document approved
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Document not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Approve a document
+      tags:
+      - admin
+  /admin/documents/{id}/reject:
+    post:
+      consumes:
+      - application/json
+      description: Reject a user's uploaded document
+      parameters:
+      - description: Document ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Document rejected
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Document not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Reject a document
+      tags:
+      - admin
+  /admin/payments:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of payments with optional status filter
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      - description: Filter by payment status
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Payments list
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get payments list
+      tags:
+      - admin
+  /admin/seller-applications:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of seller role applications
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Seller applications list
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get seller applications
+      tags:
+      - admin
+  /admin/users:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of users with optional search and status filter
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      - description: Search by name or email
+        in: query
+        name: search
+        type: string
+      - description: Filter by status
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Users list
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get users list
+      tags:
+      - admin
+  /admin/users/{id}/approve-seller:
+    post:
+      consumes:
+      - application/json
+      description: Upgrade a buyer's role to seller
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User approved as seller
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: User not eligible
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: User not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Approve user as seller
+      tags:
+      - admin
+  /admin/users/{id}/block:
+    post:
+      consumes:
+      - application/json
+      description: Block a user account and invalidate their tokens
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User blocked successfully
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: User not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Block a user
+      tags:
+      - admin
+  /admin/users/{id}/unblock:
+    post:
+      consumes:
+      - application/json
+      description: Unblock a previously blocked user account
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User unblocked successfully
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: User not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Unblock a user
+      tags:
+      - admin
+  /auctions:
+    get:
+      consumes:
+      - application/json
+      description: Get a paginated list of auctions with optional filters
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      - description: Filter by status (pending, active, completed, cancelled)
+        in: query
+        name: status
+        type: string
+      - description: Filter by region
+        in: query
+        name: region
+        type: string
+      - description: Minimum price filter
+        in: query
+        name: min_price
+        type: number
+      - description: Maximum price filter
+        in: query
+        name: max_price
+        type: number
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of auctions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/auction.AuctionResponse'
+                  type: array
+                meta:
+                  $ref: '#/definitions/response.Meta'
+              type: object
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: List auctions
+      tags:
+      - auctions
+    post:
+      consumes:
+      - application/json
+      description: Create a new auction for a plate (seller/admin only)
+      parameters:
+      - description: Auction creation data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auction.CreateAuctionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Auction created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/auction.AuctionResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create a new auction
+      tags:
+      - auctions
+  /auctions/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get detailed information about a specific auction
+      parameters:
+      - description: Auction ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Auction details
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/auction.AuctionResponse'
+              type: object
+        "404":
+          description: Auction not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get auction by ID
+      tags:
+      - auctions
+    put:
+      consumes:
+      - application/json
+      description: Update an existing auction's information
+      parameters:
+      - description: Auction ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Auction update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auction.UpdateAuctionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Auction updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/auction.AuctionResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Auction not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update an auction
+      tags:
+      - auctions
+  /auctions/{id}/bids:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of bids for a specific auction
+      parameters:
+      - description: Auction ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Bids list
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/bid.BidResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Auction not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get bids for an auction
+      tags:
+      - bids
+  /auctions/{id}/cancel:
+    post:
+      consumes:
+      - application/json
+      description: Cancel a pending or active auction
+      parameters:
+      - description: Auction ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Auction cancelled
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Auction not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Cancel an auction
+      tags:
+      - auctions
+  /auctions/{id}/end:
+    post:
+      consumes:
+      - application/json
+      description: End an active auction (admin only)
+      parameters:
+      - description: Auction ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Auction ended
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Auction not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: End an auction
+      tags:
+      - auctions
+  /auctions/{id}/schedule:
+    post:
+      consumes:
+      - application/json
+      description: Schedule a pending auction for its defined start time
+      parameters:
+      - description: Auction ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Auction scheduled
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Auction not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Schedule an auction
+      tags:
+      - auctions
+  /auctions/{id}/start:
+    post:
+      consumes:
+      - application/json
+      description: Start a scheduled auction (admin only)
+      parameters:
+      - description: Auction ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Auction started
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Auction not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Start an auction
+      tags:
+      - auctions
+  /auth/change-password:
+    put:
+      consumes:
+      - application/json
+      description: Change the authenticated user's password
+      parameters:
+      - description: Password change data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.ChangePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Password changed successfully
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Change user password
+      tags:
+      - auth
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user with email and password
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Login successful
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/auth.AuthResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Invalid credentials
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Login user
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Invalidate the user's refresh token
+      parameters:
+      - description: Refresh token to invalidate
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Logged out successfully
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Logout user
+      tags:
+      - auth
+  /auth/profile:
+    get:
+      consumes:
+      - application/json
+      description: Get the authenticated user's profile information
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User profile
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/auth.UserResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: User not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get current user profile
+      tags:
+      - auth
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Get a new access token using a valid refresh token
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Token refreshed
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/auth.AuthResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Invalid or expired refresh token
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Refresh access token
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account with full name, email, phone and password
+      parameters:
+      - description: Registration data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User registered successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/auth.AuthResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Email already exists
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Register a new user
+      tags:
+      - auth
+  /bids:
+    post:
+      consumes:
+      - application/json
+      description: Place a new bid on an active auction
+      parameters:
+      - description: Bid data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/bid.PlaceBidRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Bid placed successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/bid.BidResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Place a bid on an auction
+      tags:
+      - bids
+  /bids/deposit:
+    post:
+      consumes:
+      - application/json
+      description: Pay the required deposit to participate in an auction
+      parameters:
+      - description: Deposit payment data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/bid.PayDepositRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Deposit paid successfully
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Pay deposit for an auction
+      tags:
+      - bids
+  /bids/my:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of bids placed by the authenticated user
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: My bids list
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/bid.BidResponse'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get my bids
+      tags:
+      - bids
+  /favorites:
+    get:
+      consumes:
+      - application/json
+      description: Get all auctions in the authenticated user's favorites list
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User favorites list
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get user favorites
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Add an auction to the authenticated user's favorites list
+      parameters:
+      - description: Auction ID to favorite
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.AddFavoriteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Added to favorites
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Already in favorites
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Add auction to favorites
+      tags:
+      - users
+  /favorites/{auction_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove an auction from the authenticated user's favorites list
+      parameters:
+      - description: Auction ID
+        in: path
+        name: auction_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Removed from favorites
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Favorite not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Remove auction from favorites
+      tags:
+      - users
+  /notifications:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of notifications for the authenticated user
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Notifications list
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/notification.NotificationResponse'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get notifications
+      tags:
+      - notifications
+  /notifications/{id}/read:
+    put:
+      consumes:
+      - application/json
+      description: Mark a specific notification as read
+      parameters:
+      - description: Notification ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Marked as read
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Notification not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Mark notification as read
+      tags:
+      - notifications
+  /notifications/read-all:
+    put:
+      consumes:
+      - application/json
+      description: Mark all notifications as read for the authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: All notifications marked as read
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Mark all notifications as read
+      tags:
+      - notifications
+  /notifications/unread-count:
+    get:
+      consumes:
+      - application/json
+      description: Get the count of unread notifications for the authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Unread count
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  additionalProperties:
+                    format: int64
+                    type: integer
+                  type: object
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get unread notification count
+      tags:
+      - notifications
+  /payments:
+    post:
+      consumes:
+      - application/json
+      description: Create a new payment for an auction
+      parameters:
+      - description: Payment data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/payment.CreatePaymentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Payment created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/payment.PaymentResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create a payment
+      tags:
+      - payments
+  /payments/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get a specific payment details by its ID
+      parameters:
+      - description: Payment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Payment details
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/payment.PaymentResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Payment not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get payment by ID
+      tags:
+      - payments
+  /payments/click/callback:
+    post:
+      consumes:
+      - application/json
+      description: Process webhook callback from Click payment provider
+      parameters:
+      - description: Click callback data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/payment.ClickCallbackRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Callback processed
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Handle Click payment callback
+      tags:
+      - payments
+  /payments/history:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of payments for the authenticated user
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      - description: Filter by payment status
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Payments list
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/payment.PaymentResponse'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: List payment history
+      tags:
+      - payments
+  /payments/payme/callback:
+    post:
+      consumes:
+      - application/json
+      description: Process webhook callback from Payme payment provider
+      parameters:
+      - description: Payme callback data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/payment.PaymeCallbackRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Callback processed
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Handle Payme payment callback
+      tags:
+      - payments
+  /plates:
+    get:
+      consumes:
+      - application/json
+      description: Get a paginated list of plates with optional filters
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      - description: Filter by region ID
+        in: query
+        name: region_id
+        type: integer
+      - description: Filter by status
+        in: query
+        name: status
+        type: string
+      - description: Search by plate number
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of plates
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/plate.PlateResponse'
+                  type: array
+                meta:
+                  $ref: '#/definitions/response.Meta'
+              type: object
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: List plates
+      tags:
+      - plates
+    post:
+      consumes:
+      - application/json
+      description: Create a new license plate listing (seller/admin only)
+      parameters:
+      - description: Plate creation data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/plate.CreatePlateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Plate created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/plate.PlateResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create a new plate
+      tags:
+      - plates
+  /plates/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete an existing plate listing
+      parameters:
+      - description: Plate ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Plate deleted successfully
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Plate not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete a plate
+      tags:
+      - plates
+    get:
+      consumes:
+      - application/json
+      description: Get detailed information about a specific plate
+      parameters:
+      - description: Plate ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Plate details
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/plate.PlateResponse'
+              type: object
+        "404":
+          description: Plate not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get plate by ID
+      tags:
+      - plates
+    put:
+      consumes:
+      - application/json
+      description: Update an existing plate's information
+      parameters:
+      - description: Plate ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Plate update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/plate.UpdatePlateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Plate updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/plate.PlateResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Plate not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update a plate
+      tags:
+      - plates
+  /plates/{id}/images:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload one or more images for a plate
+      parameters:
+      - description: Plate ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Image files
+        in: formData
+        name: images
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Images uploaded successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/plate.PlateResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Plate not found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Upload plate images
+      tags:
+      - plates
+  /regions:
+    get:
+      consumes:
+      - application/json
+      description: Get list of all available regions
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of regions
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/plate.RegionResponse'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get all regions
+      tags:
+      - plates
+  /users/apply-seller:
+    post:
+      consumes:
+      - application/json
+      description: Submit an application to become a seller on the platform
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Seller application submitted
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Already applied
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Apply to become a seller
+      tags:
+      - users
+  /users/documents:
+    get:
+      consumes:
+      - application/json
+      description: Get the authenticated user's submitted verification documents
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User documents
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.DocumentResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Documents not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get user documents
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Upload passport and identification documents for user verification
+      parameters:
+      - description: Document submission data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.SubmitDocumentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Document submitted
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.DocumentResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Submit verification documents
+      tags:
+      - users
+  /users/me:
+    get:
+      consumes:
+      - application/json
+      description: Get the authenticated user's detailed profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User profile
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.UserProfileResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: User not found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get user profile
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Update the authenticated user's profile information
+      parameters:
+      - description: Profile update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Profile updated
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.UserProfileResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "422":
+          description: Validation Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update user profile
+      tags:
+      - users
+securityDefinitions:
+  BearerAuth:
+    description: Enter "Bearer {token}" (without quotes)
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
